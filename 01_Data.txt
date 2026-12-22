@@ -1,0 +1,145 @@
+PS C:\Users\Nela Asna> python -m pip install yfinance pandas openpyxl
+Requirement already satisfied: yfinance in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (1.9.0)
+Requirement already satisfied: pandas in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (3.1.2)
+Requirement already satisfied: openpyxl in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (3.1.5)
+Requirement already satisfied: beautifulsoup4>=4.11.1 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (4.15.0)
+Requirement already satisfied: curl_cffi>=0.17 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (0.17.1)
+Requirement already satisfied: lxml>=4.9.0 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (6.1.3)
+Requirement already satisfied: numpy>=1.16.5 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (2.4.6)
+Requirement already satisfied: peewee>=3.16.2 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (4.5.1)
+Requirement already satisfied: platformdirs>=2.0.0 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (4.11.10)
+Requirement already satisfied: protobuf>=3.19.0 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (7.35.1)
+Requirement already satisfied: pytz>=2022.5 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (2026.3.post1)
+Requirement already satisfied: requests>=2.31 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (2.33.0)
+Requirement already satisfied: websockets>=13.0 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from yfinance) (15.0.1)
+Requirement already satisfied: python-dateutil>=2.9.0 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from pandas) (2.9.0.post0)
+Requirement already satisfied: tzdata in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from pandas) (2025.3)
+Requirement already satisfied: et-xmlfile in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from openpyxl) (2.0.0)
+Requirement already satisfied: soupsieve>=1.6.1 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from beautifulsoup4>=4.11.1->yfinance) (2.9.2)
+Requirement already satisfied: typing-extensions>=4.0.0 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from beautifulsoup4>=4.11.1->yfinance) (4.16.0)
+Requirement already satisfied: cffi>=2.1.1 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from curl_cffi>=0.17->yfinance) (2.1.1)
+Requirement already satisfied: certifi>=2026.10.19 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from curl_cffi>=0.17->yfinance) (2026.11.20)
+Requirement already satisfied: six>=1.5 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from python-dateutil>=2.9.0->pandas) (1.17.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from requests>=2.31->yfinance) (3.4.9)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from requests>=2.31->yfinance) (3.18)
+Requirement already satisfied: urllib3<3,>=1.26 in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from requests>=2.31->yfinance) (2.7.0)
+Requirement already satisfied: pycparser in c:\users\nela asna\appdata\local\hermes\hermes-agent\venv\lib\site-packages (from cffi>=2.1.1->curl_cffi>=0.17->yfinance) (3.0)
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+PS C:\Users\Nela Asna> @'
+>> import yfinance as yf
+>> import pandas as pd
+>> import os
+>>
+>> tickers = [
+>> "AADI.JK","ADMR.JK","ADRO.JK","AKRA.JK","AMMN.JK",
+>> "AMRT.JK","ANTM.JK","ASII.JK","BBCA.JK","BBNI.JK",
+>> "BBRI.JK","BMRI.JK","BRMS.JK","BRPT.JK","BUMI.JK",
+>> "CBDK.JK","CMRY.JK","CPIN.JK","CUAN.JK","EMTK.JK",
+>> "ENRG.JK","EXCL.JK","GGRM.JK","GOTO.JK","ICBP.JK",
+>> "INCO.JK","INDF.JK","INKP.JK","ISAT.JK","ITMG.JK",
+>> "JPFA.JK","JSMR.JK","KLBF.JK","MAPI.JK","MBMA.JK",
+>> "MDKA.JK","MEDC.JK","MIKA.JK","MYOR.JK","NCKL.JK",
+>> "PGAS.JK","PGEO.JK","PTBA.JK","PTRO.JK","TAPG.JK",
+>> "TLKM.JK","TOWR.JK","TPIA.JK","UNTR.JK","UNVR.JK"
+>> ]
+>>
+>> # Tanggal yang tidak termasuk dalam daftar 2025
+>> exclude_2025 = [
+>> "2025-05-01","2025-05-12","2025-05-13",
+>> "2025-05-29","2025-05-30",
+>> "2025-06-06","2025-06-09","2025-06-27",
+>> "2025-08-18","2025-09-05"
+>> ]
+>>
+>> # Tanggal yang tidak termasuk dalam daftar 2026
+>> exclude_2026 = [
+>> "2026-03-18","2026-03-19","2026-03-20",
+>> "2026-03-23","2026-03-24",
+>> "2026-04-03",
+>> "2026-05-01",
+>> "2026-06-01","2026-06-16"
+>> ]
+>>
+>> dates_2025 = pd.bdate_range(
+>>     "2025-04-08", "2025-09-30"
+>> ).difference(pd.to_datetime(exclude_2025))
+>>
+>> dates_2026 = pd.bdate_range(
+>>     "2026-03-17", "2026-09-17"
+>> ).difference(pd.to_datetime(exclude_2026))
+>>
+>> print("Mengambil harga saham IDX80 2025 dan 2026...")
+>>
+>> data = yf.download(
+>>     tickers,
+>>     start="2025-04-08",
+>>     end="2026-09-18",
+>>     auto_adjust=False,
+>>     progress=True,
+>>     threads=True
+>> )
+>>
+>> if data.empty:
+>>     raise RuntimeError("Yahoo Finance tidak mengembalikan data.")
+>>
+>> close = data["Close"]
+>>
+>> # Pastikan urutan saham sesuai daftar
+>> close = close.reindex(columns=tickers)
+>> close.index = pd.to_datetime(close.index).normalize()
+>>
+>> sheet1 = close.reindex(dates_2025)
+>> sheet2 = close.reindex(dates_2026)
+>>
+>> sheet1.index.name = "Date"
+>> sheet2.index.name = "Date"
+>>
+>> # Simpan ke Downloads
+>> downloads = os.path.join(
+>>     os.path.expanduser("~"), "Downloads"
+>> )
+>>
+>> file = os.path.join(
+>>     downloads,
+>>     "IDX80_Harga_Asli_2025_2026.xlsx"
+>> )
+>>
+>> with pd.ExcelWriter(file, engine="openpyxl") as writer:
+>>     sheet1.to_excel(writer, sheet_name="IDX80 2025")
+>>     sheet2.to_excel(writer, sheet_name="IDX80 2026")
+>>
+>>     for ws in writer.book.worksheets:
+>>         ws.freeze_panes = "B2"
+>>         ws.column_dimensions["A"].width = 23
+>>
+>>         for row in ws.iter_rows(min_row=2, min_col=1, max_col=1):
+>>             row[0].number_format = "yyyy-mm-dd hh:mm:ss"
+>>
+>>         for col in range(2, 52):
+>>             ws.column_dimensions[
+>>                 ws.cell(1, col).column_letter
+>>             ].width = 15
+>>
+>> print("\nSELESAI!")
+>> print("Sheet 1:", len(sheet1), "tanggal")
+>> print("Sheet 2:", len(sheet2), "tanggal")
+>> print("Jumlah saham:", len(tickers))
+>> print("Data kosong 2025:", int(sheet1.isna().sum().sum()))
+>> print("Data kosong 2026:", int(sheet2.isna().sum().sum()))
+>> print("File:", file)
+>>
+>> os.startfile(file)
+>> '@ | python -
+Mengambil harga saham IDX80 2025 dan 2026...
+[*********************100%***********************]  50 of 50 completed
+
+SELESAI!
+Sheet 1: 116 tanggal
+Sheet 2: 124 tanggal
+Jumlah saham: 50
+Data kosong 2025: 50
+Data kosong 2026: 300
+File: C:\Users\Nela Asna\Downloads\IDX80_Harga_Asli_2025_2026.xlsx
+PS C:\Users\Nela Asna> 
